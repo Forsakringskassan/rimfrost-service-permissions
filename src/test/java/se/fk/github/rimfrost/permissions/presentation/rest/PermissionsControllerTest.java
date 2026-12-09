@@ -3,6 +3,7 @@ package se.fk.github.rimfrost.permissions.presentation.rest;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
+import se.fk.rimfrost.permissions.jaxrsspec.controllers.generatedsource.model.Idtyp;
 import se.fk.rimfrost.permissions.jaxrsspec.controllers.generatedsource.model.SidPermissionRequest;
 
 import static io.restassured.RestAssured.given;
@@ -71,7 +72,7 @@ public class PermissionsControllerTest
    }
 
    @Test
-   void hasSidPermission_nullTypeId_returns_400()
+   void hasSidPermission_nullTypId_returns_400()
    {
       var request = createSidPermissionRequest(null, "111111111");
 
@@ -82,7 +83,7 @@ public class PermissionsControllerTest
    }
 
    @Test
-   void hasSidPermission_nullIdValue_returns_400()
+   void hasSidPermission_nullVarde_returns_400()
    {
       var request = createSidPermissionRequest(TYPE_ID, null);
 
@@ -92,20 +93,52 @@ public class PermissionsControllerTest
             .statusCode(400);
    }
 
-   private SidPermissionRequest createSidPermissionRequest(String type, String value)
+   @Test
+   void hasSidPermission_rawJsonAnvandare_returnsTrue()
    {
-      SidPermissionRequest request = new SidPermissionRequest();
+      var body = "{\"anvandare\":{\"typId\":\"" + TYPE_ID + "\",\"varde\":\"111111111\"}}";
 
-      if (type != null)
+      given()
+            .when().contentType(ContentType.JSON).body(body).post("/hasSidPermission")
+            .then()
+            .statusCode(200)
+            .body(is("true"));
+   }
+
+   @Test
+   void hasSidPermission_missingAnvandare_returns_400()
+   {
+      given()
+            .when().contentType(ContentType.JSON).body("{}").post("/hasSidPermission")
+            .then()
+            .statusCode(400);
+   }
+
+   @Test
+   void hasSidPermission_oldFlatFormat_returns_400()
+   {
+      var body = "{\"idTyp\":\"" + TYPE_ID + "\",\"idVarde\":\"111111111\"}";
+
+      given()
+            .when().contentType(ContentType.JSON).body(body).post("/hasSidPermission")
+            .then()
+            .statusCode(400);
+   }
+
+   private SidPermissionRequest createSidPermissionRequest(String typId, String varde)
+   {
+      Idtyp anvandare = new Idtyp();
+
+      if (typId != null)
       {
-         request.setIdTyp(type);
+         anvandare.setTypId(typId);
       }
 
-      if (value != null)
+      if (varde != null)
       {
-         request.setIdVarde(value);
+         anvandare.setVarde(varde);
       }
 
-      return request;
+      return new SidPermissionRequest().anvandare(anvandare);
    }
 }
