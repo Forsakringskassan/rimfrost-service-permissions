@@ -27,32 +27,32 @@ final class PermissionsStub
 
    /**
     * Returns whether the given handläggare has SID-behörighet. Unknown identity (unknown
-    * {@code idTyp} or unknown {@code idVarde}) gives {@code false}, the same as known
+    * {@code typId} or unknown {@code varde}) gives {@code false}, the same as known
     * identity without SID-permission.
     *
-    * @param idTyp type of identifier; must match stubs {@code TYP_ID}
-    * @param idVarde identifiers value
+    * @param typId type of identifier; must be one of the stub's known identity types
+    * @param varde identifier's value
     * @return {@code true} if identity has SID-permission, {@code false} otherwise
     */
-   static Boolean hasSidPermission(String idTyp, String idVarde)
+   static Boolean hasSidPermission(String typId, String varde)
    {
-      if (!isKnownIdentityType(idTyp) || idVarde == null)
+      if (!isKnownIdentityType(typId) || varde == null)
       {
          return false;
       }
-      return HANDLAGGARE_SID_PERMISSION.getOrDefault(idVarde, false);
+      return HANDLAGGARE_SID_PERMISSION.getOrDefault(varde, false);
    }
 
-   private static boolean isKnownIdentityType(String idTyp)
+   private static boolean isKnownIdentityType(String typId)
    {
-      if (idTyp == null)
+      if (typId == null)
       {
          return false;
       }
 
       try
       {
-         return knownIdentityTypes.contains(UUID.fromString(idTyp));
+         return knownIdentityTypes.contains(UUID.fromString(typId));
       }
       catch (IllegalArgumentException e)
       {
