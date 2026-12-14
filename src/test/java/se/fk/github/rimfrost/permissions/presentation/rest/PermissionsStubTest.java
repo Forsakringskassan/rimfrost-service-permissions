@@ -38,14 +38,14 @@ public class PermissionsStubTest
    }
 
    @Test
-   void hasSidPermission_nullIdTyp_returnsFalse()
+   void hasSidPermission_nullTypId_returnsFalse()
    {
       Boolean hasSidPermission = PermissionsStub.hasSidPermission(null, "111111111");
       assertThat(hasSidPermission, is(false));
    }
 
    @Test
-   void hasSidPermission_nullIdVarde_returnsFalse()
+   void hasSidPermission_nullVarde_returnsFalse()
    {
       Boolean hasSidPermission = PermissionsStub.hasSidPermission(TYPE_ID, null);
       assertThat(hasSidPermission, is(false));

@@ -29,14 +29,15 @@ public class PermissionsController implements PermissionControllerApi
    /**
     * Returns whether the given identity has SID-permission.
     *
-    * @param sidPermissionRequest the request containing the identity type and value.
-    * @return {@code true} if the identity has SID-permission, {@code false} otherwise (including when idTyp/idVarde is not recognized)
+    * @param sidPermissionRequest the request containing the identity ({@code anvandare}) as {@code typId} and {@code varde}.
+    * @return {@code true} if the identity has SID-permission, {@code false} otherwise (including when typId/varde is not recognized)
     */
    @Path("/hasSidPermission")
    @POST
    @Override
    public Boolean hasSidPermission(@Valid @NotNull SidPermissionRequest sidPermissionRequest)
    {
-      return PermissionsStub.hasSidPermission(sidPermissionRequest.getIdTyp(), sidPermissionRequest.getIdVarde());
+      var anvandare = sidPermissionRequest.getAnvandare();
+      return PermissionsStub.hasSidPermission(anvandare.getTypId(), anvandare.getVarde());
    }
 }
