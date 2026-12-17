@@ -2,6 +2,26 @@
 
 Changelog of rimfrost-service-permissions.
 
+## 1.0.0 (2026-12-14)
+
+### Breaking changes
+
+-  read anvandare Idtyp in SidPermissionRequest (FKPOC-1606) ([3b8d6](https://github.com/Forsakringskassan/rimfrost-service-permissions/commit/3b8d6020f5c3f07) LisaWedin_Ductus)  
+
+### Features
+
+-  read anvandare Idtyp in SidPermissionRequest (FKPOC-1606) ([3b8d6](https://github.com/Forsakringskassan/rimfrost-service-permissions/commit/3b8d6020f5c3f07) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  **deps**  use released permissions-openapi 1.0.0 (FKPOC-1606) ([76920](https://github.com/Forsakringskassan/rimfrost-service-permissions/commit/76920cad6a6a478) LisaWedin_Ductus)  
+-  åtgärda review-kommentarer (FKPOC-1606) ([e6098](https://github.com/Forsakringskassan/rimfrost-service-permissions/commit/e60982d55d3059c) LisaWedin_Ductus)  
+
+### Other changes
+
+
+## rimfrost-1_3 (2026-11-02)
+
 ## 0.0.1 (2026-11-02)
 
 ### Bug Fixes
