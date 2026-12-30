@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-service-permissions.
 
+## 1.1.0 (2026-12-28)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([f0f4b](https://github.com/Forsakringskassan/rimfrost-service-permissions/commit/f0f4b866bd5526d) Ulf Slunga)  
+
 ## 1.0.0 (2026-12-14)
 
 ### Breaking changes
